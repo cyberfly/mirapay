@@ -31,7 +31,7 @@ new #[Layout('layouts::app'), Title('Dashboard')] class extends Component {
     protected function sales()
     {
         return Order::query()
-            ->whereIn('status', [OrderStatus::Paid, OrderStatus::Shipped])
+            ->revenue()
             ->where('paid_at', '>=', $this->rangeStart());
     }
 
