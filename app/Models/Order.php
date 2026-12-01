@@ -6,6 +6,7 @@ use App\Enums\MalaysianState;
 use App\Enums\OrderStatus;
 use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -90,6 +91,16 @@ class Order extends Model
     public function coupon(): BelongsTo
     {
         return $this->belongsTo(Coupon::class);
+    }
+
+    /**
+     * Orders that count as sales: paid or shipped.
+     *
+     * @param  Builder<Order>  $query
+     */
+    public function scopeRevenue(Builder $query): void
+    {
+        $query->whereIn('status', [OrderStatus::Paid, OrderStatus::Shipped]);
     }
 
     public function stateLabel(): ?string

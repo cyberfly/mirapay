@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ReportExportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'can:admin'])
@@ -18,4 +19,7 @@ Route::middleware(['auth', 'verified', 'can:admin'])
 
         Route::livewire('orders', 'pages::admin.orders.index')->name('orders.index');
         Route::livewire('orders/{order:public_id}', 'pages::admin.orders.show')->name('orders.show');
+
+        Route::livewire('reports', 'pages::admin.reports.index')->name('reports.index');
+        Route::get('reports/{report}/export', ReportExportController::class)->name('reports.export');
     });
